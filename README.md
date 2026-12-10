@@ -15,7 +15,9 @@ DiAuto 风格。
 
 此分支基于 [JoeFee2024/DiPlay-Legacy-Android4.2 v1.0.2](https://github.com/JoeFee2024/DiPlay-Legacy-Android4.2/releases/tag/v1.0.2)。在 **设置 → 音频 → 音频路由** 可分别调节导航播报和音乐音量。默认导航 100%、音乐 60%，两项均可在 0–100% 之间实时调节并自动保存。车机旋钮继续控制整体音量。
 
-调试包的应用 ID 为 `com.shihab.diplay.hudtest.audiomix`，可与上游安装包并存。实车连接所需的配件认证材料由本地构建时提供，详见[构建指南](docs/BUILD.md)。
+- [下载独立音量预览 APK 与 SHA-256](https://github.com/cijann/DiPlay-Legacy-AudioMix/releases)。预览版可在 Android 4.2（API 17）及以上安装，用于查看界面与验证音量配置保存。连接 iPhone 需要另行提供有权使用的配件认证材料。
+- 克隆仓库后，运行 `python3 scripts/prepare-libopus.py` 和 `./gradlew :mobile:assembleDebug -PaudioMixPreview=true`。JDK、Android SDK 和实车构建见[构建指南](docs/BUILD.md)。
+- 预览版与实车调试版使用独立包名，可以并装。上游及各组件的许可与署名见[第三方声明](docs/THIRD_PARTY_NOTICES.md)。
 
 > **以下为上游 V1.0 的发布说明**
 >

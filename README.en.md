@@ -12,10 +12,13 @@ This repository is a deep modification of
 which is itself based on [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay) and
 [xcertplay](https://github.com/shilapi/xcertplay).
 
-New repository:
-[JoeFee2024/DiPlay-Legacy-Android4.2](https://github.com/JoeFee2024/DiPlay-Legacy-Android4.2)
+## AudioMix
 
-> **Current release: V1.0**
+AudioMix builds on [JoeFee2024 v1.0.2](https://github.com/JoeFee2024/DiPlay-Legacy-Android4.2/releases/tag/v1.0.2). In **Settings → Audio → Audio routing**, set the navigation and music levels independently (defaults: 100% and 60%). Changes take effect immediately and are saved automatically.
+
+[Download the installable UI preview and SHA-256 checksum](https://github.com/cijann/DiPlay-Legacy-AudioMix/releases). The preview can coexist with the original app and lets you inspect the controls and saved settings. An iPhone connection requires a build with a separately authorized accessory identity. See the [build guide](docs/BUILD.md) and [third-party notices](docs/THIRD_PARTY_NOTICES.md).
+
+> **Upstream V1.0 release notes**
 >
 > V1.0 is built from the `0.2.64` source and has passed a physical Android 4.2 head-unit test,
 > including the ExoPlayer 2 video-in-car path used on Android 4.2/4.3. Other head units, firmware

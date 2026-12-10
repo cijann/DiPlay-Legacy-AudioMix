@@ -13,11 +13,15 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
-// Optional local-only input. CI and ordinary source builds contain no accessory identity.
-val localAuthenticationAssets = providers.environmentVariable("DIPLAY_AUTH_ASSETS_DIR")
-    .orNull?.let { file(it).canonicalFile }
-    ?: rootProject.file(".private/runtime-assets").takeIf { it.isDirectory }?.canonicalFile
-    ?: rootProject.file("auth-assets").takeIf { it.isDirectory }?.canonicalFile
+val publicPreview = providers.gradleProperty("audioMixPreview").map(String::toBooleanStrict).getOrElse(false)
+
+// A public preview can be built even on a machine with local standalone credentials.
+val localAuthenticationAssets = if (publicPreview) null else {
+    providers.environmentVariable("DIPLAY_AUTH_ASSETS_DIR")
+        .orNull?.let { file(it).canonicalFile }
+        ?: rootProject.file(".private/runtime-assets").takeIf { it.isDirectory }?.canonicalFile
+        ?: rootProject.file("auth-assets").takeIf { it.isDirectory }?.canonicalFile
+}
 
 android {
     namespace = "com.shilapi.xcertplay"
@@ -56,8 +60,9 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".hudtest.audiomix"
-            versionNameSuffix = "-audio-mix"
+            applicationIdSuffix = if (publicPreview) ".hudtest.audiomix.preview" else ".hudtest.audiomix"
+            versionNameSuffix = if (publicPreview) "-audio-mix-preview" else "-audio-mix"
+            manifestPlaceholders["audioMixAppLabel"] = if (publicPreview) "DiPlay AudioMix Preview" else "DiPlay AudioMix"
         }
         release {
             optimization {

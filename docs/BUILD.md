@@ -90,11 +90,14 @@ Gradle configuration cache cannot initialise its keystore on your machine, add
 
 ## Build the main app
 
-For a source build without runtime authentication assets:
+Build the public UI preview with the same package name and variant as the downloadable APK:
 
 ```sh
-./gradlew :mobile:assembleDebug
+python3 scripts/prepare-libopus.py
+./gradlew :mobile:assembleDebug -PaudioMixPreview=true
 ```
+
+The preview has the application ID `com.shihab.diplay.hudtest.audiomix.preview` and excludes local accessory credentials even if they are configured on the build machine. Its debug signature can differ across build machines.
 
 Check that this file exists:
 
@@ -131,13 +134,11 @@ Run the unit tests, lint checks, and main debug build:
 ./gradlew :shared:testDebugUnitTest :common:testDebugUnitTest :mobile:lintDebug :mobile:assembleDebug
 ```
 
-Check that Gradle reports `BUILD SUCCESSFUL`.
-For the complete CI procedure, see [the Android workflow](../.github/workflows/android.yml).
-That workflow also checks and builds the `home` and `maphost` applications.
+Run the AudioMix regression tests separately with `./gradlew :shared:testDebugUnitTest --tests '*AudioFocusAutoYieldTest'`. To check and build the optional `home` and `maphost` apps, also run `:home:testDebugUnitTest :home:lintDebug :maphost:lintDebug :home:assembleDebug :maphost:assembleDebug`.
 
 ## Build a standalone car-test APK
 
-Prepare an external directory with these runtime authentication files:
+If you have an accessory identity you are authorized to use, prepare an external directory with its runtime authentication files:
 
 ```text
 runtime-assets/
